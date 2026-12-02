@@ -112,7 +112,14 @@ class AuthService extends ChangeNotifier {
           api.updateMember(user.uid, {'email': email}).catchError((_) {});
         }
       },
-      onError: (Object e) => debugPrint('member listener: $e'),
+      // A refused read stops the listener for good. Show the "Almost there" screen rather than
+      // loading forever; saving from there shows the real error.
+      onError: (Object e) {
+        debugPrint('member listener: $e');
+        _member = null;
+        _memberLoaded = true;
+        notifyListeners();
+      },
     );
   }
 
