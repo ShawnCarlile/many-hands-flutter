@@ -92,9 +92,9 @@ class _IssueFormScreenState extends State<IssueFormScreen> with ActionState {
                       : '${firstName(ownerName)} started this one. Anyone can edit it.',
             ),
             ...spaced([
-              LabeledField(label: 'Title', controller: title, maxLength: 120, required: true, hint: 'e.g. Spring Coat Drive'),
+              LabeledField(label: 'Title', controller: title, voice: true, maxLength: 120, required: true, hint: 'e.g. Spring Coat Drive'),
               LabeledField(
-                  label: 'Description', controller: description, maxLength: 2000, maxLines: 6, hint: "What's this about? Where?"),
+                  label: 'Description', controller: description, voice: true, maxLength: 2000, maxLines: 6, hint: "What's this about? Where?"),
               DueDateField(value: dueDate, onChanged: (v) => setState(() => dueDate = v)),
               Segmented(label: 'Status', options: issueStatus, value: status, onChanged: (v) => setState(() => status = v)),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

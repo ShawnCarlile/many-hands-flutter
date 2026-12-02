@@ -14,6 +14,7 @@ import '../services/data_service.dart';
 import '../theme.dart';
 import '../widgets/shell.dart';
 import '../widgets/ui.dart';
+import '../widgets/voice.dart';
 
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
@@ -24,7 +25,7 @@ class ChatScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Chat'),
-          actions: const [MeButton()],
+          actions: const [AiSearchButton(), MeButton()],
           bottom: const TabBar(tabs: [Tab(text: 'Rooms'), Tab(text: 'Messages')]),
         ),
         body: const TabBarView(children: [_RoomsTab(), _MessagesTab()]),
@@ -304,7 +305,11 @@ class _ChatViewState extends State<_ChatView> with ActionState {
                 maxLines: 5,
                 maxLength: maxChatMessageLength,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(hintText: widget.placeholder, counterText: ''),
+                decoration: InputDecoration(
+                  hintText: widget.placeholder,
+                  counterText: '',
+                  suffixIcon: VoiceInputButton(controller: draft, append: true, onDone: (_) => setState(() {})),
+                ),
                 onChanged: (_) => setState(() {}),
               ),
             ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'screens/admin_screen.dart';
+import 'screens/ai_search_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/chat_screens.dart';
@@ -120,6 +121,7 @@ GoRouter buildRouter(AuthService auth) {
         ],
       ),
       GoRoute(path: '/admin', parentNavigatorKey: _rootKey, builder: (_, _) => const AdminScreen()),
+      GoRoute(path: '/ai-search', parentNavigatorKey: _rootKey, builder: (_, _) => const AiSearchScreen()),
     ],
   );
 }

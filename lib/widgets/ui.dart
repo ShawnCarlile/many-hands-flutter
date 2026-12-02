@@ -8,6 +8,7 @@ import '../logic/errors.dart';
 import '../logic/phone.dart';
 import '../models.dart';
 import '../theme.dart';
+import 'voice.dart';
 
 String firstName(String name) {
   final parts = name.trim().split(RegExp(r'\s+'));
@@ -450,9 +451,12 @@ class LabeledField extends StatelessWidget {
     this.keyboardType,
     this.autofillHints,
     this.onChanged,
+    this.voice = false,
   });
   final String label;
   final TextEditingController controller;
+  /// Shows a microphone button for voice-to-text.
+  final bool voice;
   final String? hint, helper;
   final int? maxLength;
   final int maxLines;
@@ -473,7 +477,12 @@ class LabeledField extends StatelessWidget {
         textCapitalization: keyboardType == TextInputType.emailAddress ? TextCapitalization.none : TextCapitalization.sentences,
         autofillHints: autofillHints,
         onChanged: onChanged,
-        decoration: InputDecoration(hintText: hint, helperText: helper, counterText: ''),
+        decoration: InputDecoration(
+          hintText: hint,
+          helperText: helper,
+          counterText: '',
+          suffixIcon: voice ? VoiceInputButton(controller: controller, append: maxLines > 1) : null,
+        ),
         validator: required ? (v) => (v ?? '').trim().isEmpty ? 'Fill this in.' : null : null,
       ),
     ]);

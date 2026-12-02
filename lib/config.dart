@@ -1,6 +1,9 @@
 // Shown as a small label at the top of screens. Change it to your group's name.
 const communityName = 'Your group name here';
 
+// The Gemini model behind AI search (Firebase AI Logic, free Gemini Developer API tier).
+const aiSearchModel = 'gemini-3.5-flash-lite';
+
 // Run against the local Firebase emulators instead of a real project:
 //   flutter run --dart-define=USE_EMULATOR=true
 const useEmulator = bool.fromEnvironment('USE_EMULATOR');

@@ -16,6 +16,7 @@ import '../theme.dart';
 import '../widgets/cards.dart';
 import '../widgets/shell.dart';
 import '../widgets/ui.dart';
+import '../widgets/voice.dart';
 
 class MembersScreen extends StatefulWidget {
   const MembersScreen({super.key});
@@ -64,7 +65,9 @@ class _MembersScreenState extends State<MembersScreen> {
               hintText: 'Search by name, email or phone',
               prefixIcon: const Icon(Icons.search),
               fillColor: c.surface,
-              suffixIcon: q.isEmpty ? null : IconButton(tooltip: 'Clear search', icon: const Icon(Icons.close), onPressed: clearSearch),
+              suffixIcon: q.isEmpty
+                  ? VoiceInputButton(controller: search, onDone: (_) => setState(() {}))
+                  : IconButton(tooltip: 'Clear search', icon: const Icon(Icons.close), onPressed: clearSearch),
             ),
             onChanged: (_) => setState(() {}),
           ),

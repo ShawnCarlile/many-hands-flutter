@@ -7,6 +7,7 @@ import '../models.dart';
 import '../services/auth_service.dart';
 import '../services/data_service.dart';
 import 'ui.dart';
+import 'voice.dart';
 
 /// Which kind of thread, and the calls that change it.
 class CommentThreadKind {
@@ -83,7 +84,11 @@ class _CommentThreadState extends State<CommentThread> with ActionState {
                 minLines: 1,
                 maxLines: 4,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(hintText: widget.placeholder, counterText: ''),
+                decoration: InputDecoration(
+                  hintText: widget.placeholder,
+                  counterText: '',
+                  suffixIcon: VoiceInputButton(controller: draft, append: true, onDone: (_) => setState(() {})),
+                ),
                 onChanged: (_) => setState(() {}),
               ),
             ),

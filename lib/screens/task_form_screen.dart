@@ -131,9 +131,9 @@ class _TaskFormScreenState extends State<TaskFormScreen> with ActionState {
               subtitle: isEdit ? "It's assigned to you, so it's yours to change." : 'Add something the group needs done.',
             ),
             ...spaced([
-              LabeledField(label: 'Title', controller: title, maxLength: 120, required: true, hint: 'e.g. Bring 2 folding tables'),
+              LabeledField(label: 'Title', controller: title, voice: true, maxLength: 120, required: true, hint: 'e.g. Bring 2 folding tables'),
               LabeledField(
-                  label: 'Description', controller: description, maxLength: 2000, maxLines: 6, hint: 'What does this involve? Where?'),
+                  label: 'Description', controller: description, voice: true, maxLength: 2000, maxLines: 6, hint: 'What does this involve? Where?'),
               DueDateField(
                 value: dueDate,
                 note: dateCleared ? 'Due date cleared. Save changes to apply.' : null,

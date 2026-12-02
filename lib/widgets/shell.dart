@@ -63,6 +63,17 @@ class OfflineBanner extends StatelessWidget {
   }
 }
 
+/// Opens AI search from any tab.
+class AiSearchButton extends StatelessWidget {
+  const AiSearchButton({super.key});
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: 'AI search',
+        icon: const Icon(Icons.auto_awesome),
+        onPressed: () => context.push('/ai-search'),
+      );
+}
+
 /// The signed-in member's avatar in the top corner. Opens the Me page.
 class MeButton extends StatelessWidget {
   const MeButton({super.key});
@@ -91,7 +102,7 @@ class TabPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: const [MeButton()]),
+      appBar: AppBar(title: Text(title), actions: const [AiSearchButton(), MeButton()]),
       floatingActionButton: fab,
       body: ListView(padding: const EdgeInsets.only(bottom: 32), children: children),
     );

@@ -1,0 +1,12 @@
+{
+  "name": "many-hands-seed",
+  "private": true,
+  "type": "module",
+  "description": "Loads realistic test data into the Many Hands Firebase project.",
+  "scripts": {
+    "seed": "node seed.mjs"
+  },
+  "dependencies": {
+    "firebase": "^12.0.0"
+  }
+}

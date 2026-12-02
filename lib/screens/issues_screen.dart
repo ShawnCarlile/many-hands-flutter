@@ -9,6 +9,7 @@ import '../services/data_service.dart';
 import '../widgets/cards.dart';
 import '../widgets/shell.dart';
 import '../widgets/ui.dart';
+import '../widgets/voice.dart';
 
 class IssuesScreen extends StatefulWidget {
   const IssuesScreen({super.key});
@@ -60,7 +61,7 @@ class _IssuesScreenState extends State<IssuesScreen> {
                   hintText: 'Search issues',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: q.isEmpty
-                      ? null
+                      ? VoiceInputButton(controller: search, onDone: (_) => setState(() {}))
                       : IconButton(tooltip: 'Clear search', icon: const Icon(Icons.close), onPressed: () => setState(search.clear)),
                 ),
                 onChanged: (_) => setState(() {}),
